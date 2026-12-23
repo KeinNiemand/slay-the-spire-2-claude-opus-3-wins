@@ -1,0 +1,4 @@
+# keep the evidence byte for byte
+evidence/** -text
+transcript/session.jsonl -text
+*.mcr binary

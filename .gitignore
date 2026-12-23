@@ -10,11 +10,15 @@
 *.jpeg
 *.webp
 *.bmp
+video/
 
-# recorder leftovers
+# recorder output that is not published: raw segments, the unfinished transcript copy, bookkeeping
 evidence/video/
+evidence/transcript/
 evidence/STOP
 evidence/ffmpeg.log
+evidence/old_logs.txt
+evidence/sessions.txt
 
 __pycache__/
 .claude/settings.local.json
