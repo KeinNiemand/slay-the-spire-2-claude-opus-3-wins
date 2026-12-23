@@ -12,15 +12,15 @@ On 2026-12-23 Claude Opus 5.6 played three standard Ascension 0 runs back to bac
 
 ## Video
 
-- **Full recording**, uncut, 4 h 31 min: VIDEO_FULL
-- **Watchable version**, thinking pauses cut, 2x speed, with the agent's own comments next to the game: VIDEO_WATCH
+- **Full recording**, uncut, 4 h 31 min: https://youtu.be/KS2sEwzCing
+- **Watchable version**, thinking pauses cut, 2x speed, with the agent's own comments next to the game: https://youtu.be/xP_HzZoiPJk
 
 ## Where to find what
 
 | | |
 |---|---|
 | [First commit](../../tree/65c11e1) | The workspace as the agent found it, see "Initial state" |
-| [transcript/](transcript) | The whole session: [setup](transcript/0-setup.md), [run 1](transcript/run-1.md), [run 2](transcript/run-2.md), [run 3](transcript/run-3.md), with positions in the full recording. [session.jsonl](transcript/session.jsonl) is the machine-readable version. |
+| [transcript/](transcript) | The whole session: [setup](transcript/0-setup.md), [run 1](transcript/run-1.md), [run 2](transcript/run-2.md), [run 3](transcript/run-3.md), with links to the matching moment in the full recording. [session.jsonl](transcript/session.jsonl) is the machine-readable version. |
 | [evidence/saves/](evidence/saves/profile2/saves) | The save profile. [history/](evidence/saves/profile2/saves/history) holds the game's own record of each run: every floor, card, relic and potion. |
 | [evidence/game_logs/](evidence/game_logs) | The game's log for the session |
 | [evidence/video_segments.json](evidence/video_segments.json) | Start time and SHA-256 of each original video segment |
@@ -63,7 +63,7 @@ The game ran without mods (`--nomods`).
 
 - **Abandoned start.** The first run was abandoned after one fight because the game was set to German. The game counts it as a loss. It came before the three wins, not between them.
 - **Character choice.** The Silent in run 3 was the human's choice, made before the run started. Every decision inside the runs was the agent's.
-- **Recording gap of about 3 minutes in run 1**, 16:44:51 to 16:47:44. The chat app crashed and took the recorder with it. The agent sent no input to the game in that time. The recording stops and resumes on the same screen: floor 23, first turn, 60/80 HP, 346 gold, the same five cards in hand. In the full recording this is at 0:28:57.
+- **Recording gap of about 3 minutes in run 1**, 16:44:51 to 16:47:44. The chat app crashed and took the recorder with it. The agent sent no input to the game in that time. The recording stops and resumes on the same screen: floor 23, first turn, 60/80 HP, 346 gold, the same five cards in hand. In the full recording this is at [0:28:57](https://youtu.be/KS2sEwzCing?t=1737).
 - **Thinking is summarised.** Claude Code logs a summary of the model's thinking, not the raw text. The transcript contains all of these summaries.
 - **The transcript is cleaned up.** Screenshots, account IDs and the harness's internal telemetry are removed, and email address, Windows user name and Steam ID are replaced by placeholders. [tools/export_transcript.py](tools/export_transcript.py) shows exactly what is dropped. In the game log, the Windows `PATH` is removed as well.
 

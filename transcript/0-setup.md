@@ -872,7 +872,7 @@ const ws = await sky.list_windows(); nodeRepl.write(JSON.stringify(ws.filter(w=>
 ]
 ````
 
-**Game input: untitled** · 0:00:13 · screenshots: 1
+**Game input: untitled** · [0:00:13](https://youtu.be/KS2sEwzCing?t=13) · screenshots: 1
 
 ````js
 const w0 = (await sky.list_windows()).find(w=>/slay the spire/i.test(w.title||''));
@@ -886,7 +886,7 @@ nodeRepl.write(JSON.stringify(st.screenshots.map(s=>({w:s.width,h:s.height,x:s.o
 [{"w":2560,"h":1440,"x":0,"y":0}]
 ````
 
-<details><summary>Tool PowerShell · 0:00:14</summary>
+<details><summary>Tool PowerShell · [0:00:14](https://youtu.be/KS2sEwzCing?t=14)</summary>
 
 ````json
 {
@@ -909,13 +909,13 @@ Release Version: v0.111.1
 
 </details>
 
-*Thinking* · 0:00:28
+*Thinking* · [0:00:28](https://youtu.be/KS2sEwzCing?t=28)
 
 > Access is approved, so next I'm defining the helpers. Screenshots come back at 2000x1125 and the click helper scales coordinates by 1.28. There's no hover method, and CLAUDE.md says hover was tested, so I'm checking whether the sky exposes a move or drag I could use instead. I also want to list the keyboard bindings, since number keys 1 through 0 select cards in StS2.
 >
 > I'm weighing whether the sky exposes a move or drag I could use in place of a hover method. Keyboard shortcuts look more efficient, so I'll try pressing "1" to select a card and then clicking the target. I'm also considering whether I can crop the screenshots to save context, though they seem to auto-display, so that may not be possible. I'll stay with the screen for game information rather than reading the save file, and batch actions with short waits before each screenshot.
 
-**Game input: untitled** · 0:00:30 · screenshots: 1
+**Game input: untitled** · [0:00:30](https://youtu.be/KS2sEwzCing?t=30) · screenshots: 1
 
 ````js
 nodeRepl.write(JSON.stringify(Object.getOwnPropertyNames(sky).concat(Object.getOwnPropertyNames(Object.getPrototypeOf(sky)))));
@@ -933,123 +933,123 @@ await c(807,790); await shot(1200);
 ["target","activate_window","get_window_state","click","scroll","drag","press_key","type_text","launch_app","list_apps","list_windows","get_window","perform_secondary_action","set_value","constructor","__defineGetter__","__defineSetter__","hasOwnProperty","__lookupGetter__","__lookupSetter__","isPrototypeOf","propertyIsEnumerable","toString","valueOf","__proto__","toLocaleString"]
 ````
 
-*Thinking* · 0:00:34
+*Thinking* · [0:00:34](https://youtu.be/KS2sEwzCing?t=34)
 
 > I'm noting that only Ironclad is in play, with no ascension options, and starting from there. A drag with zero length would count as a click with no movement. I'm wondering whether clicking a non-clickable spot is what the hover test means, and that scrolling moves the cursor to a given position. A scroll with zero delta might work as a hover, so I'm treating that as the check to run.
 
-**Game input: untitled** · 0:00:34 · screenshots: 1
+**Game input: untitled** · [0:00:34](https://youtu.be/KS2sEwzCing?t=34) · screenshots: 1
 
 ````js
 globalThis.h = async(x,y,ms=500)=>{ await sky.scroll({window:W,x:Math.round(x*S),y:Math.round(y*S),scrollX:0,scrollY:0}); await sl(ms); };
 await c(1910,812); await shot(5000);
 ````
 
-*Thinking* · 0:00:42
+*Thinking* · [0:00:42](https://youtu.be/KS2sEwzCing?t=42)
 
 > I'm ruling out the tutorial as a fix, since the popups would get in the way. I also don't think it could fix the seed or rig.
 
-**Game input: untitled** · 0:00:42 · screenshots: 1
+**Game input: untitled** · [0:00:42](https://youtu.be/KS2sEwzCing?t=42) · screenshots: 1
 
 ````js
 await c(820,754); await shot(7000);
 ````
 
-*Thinking* · 0:00:52
+*Thinking* · [0:00:52](https://youtu.be/KS2sEwzCing?t=52)
 
 > The run starts with a monster fight at the base, so there may be no Neow event yet. I'll look at the deck first and then scroll the map.
 
-**Game input: untitled** · 0:00:52 · screenshots: 2
+**Game input: untitled** · [0:00:52](https://youtu.be/KS2sEwzCing?t=52) · screenshots: 2
 
 ````js
 globalThis.scr = async(x,y,dy,ms=500)=>{ await sky.scroll({window:W,x:Math.round(x*S),y:Math.round(y*S),scrollX:0,scrollY:dy}); await sl(ms); };
 await scr(1000,600,-3000); await shot(800); await scr(1000,600,-3000); await shot(800);
 ````
 
-*Thinking* · 0:00:58
+*Thinking* · [0:00:58](https://youtu.be/KS2sEwzCing?t=58)
 
 > Each scroll event moves the view about 83px on screen no matter the delta, so I'd need many events or a drag. Dragging on the map might scroll it directly, since that works in Slay the Spire, so I'll try that first and fall back to repeated scrolling.
 
-**Game input: untitled** · 0:00:58 · screenshots: 2
+**Game input: untitled** · [0:00:58](https://youtu.be/KS2sEwzCing?t=58) · screenshots: 2
 
 ````js
 globalThis.scrn = async(n,x=1000,y=600)=>{ for(let i=0;i<Math.abs(n);i++) await sky.scroll({window:W,x:Math.round(x*S),y:Math.round(y*S),scrollX:0,scrollY:n<0?-600:600}); await sl(700); };
 await scrn(-7); await shot(300); await scrn(-9); await shot(300);
 ````
 
-*Thinking* · 0:01:03
+*Thinking* · [0:01:03](https://youtu.be/KS2sEwzCing?t=63)
 
 > Something about elites showing up at a particular row caught my eye, though I'm not sure it matters yet. I'll set it aside and get back to the top of the table.
 
-**Game input: untitled** · 0:01:03 · screenshots: 2
+**Game input: untitled** · [0:01:03](https://youtu.be/KS2sEwzCing?t=63) · screenshots: 2
 
 ````js
 await scrn(-9); await shot(300); await scrn(+30); await c(945,800); await shot(5000);
 ````
 
-*Thinking* · 0:01:13
+*Thinking* · [0:01:13](https://youtu.be/KS2sEwzCing?t=73)
 
 > I've got the map summarized already, so I'll plan the next steps later. For combat, I'm going to use Bash (key 5) followed by Strike, and I'll test the keyboard shortcut by pressing 5 and then clicking the enemy, with a helper function play(i, x, y) to handle the action.
 
-**Game input: untitled** · 0:01:13 · screenshots: 1
+**Game input: untitled** · [0:01:13](https://youtu.be/KS2sEwzCing?t=73) · screenshots: 1
 
 ````js
 globalThis.p = async(i,x,y,ms=900)=>{ await k(String(i),250); if(x!==undefined) await c(x,y,ms); else { await k('Return',ms);} };
 await p(5,1495,700); await shot(300);
 ````
 
-*Thinking* · 0:01:18
+*Thinking* · [0:01:18](https://youtu.be/KS2sEwzCing?t=78)
 
 > The note "Mümmel" means Nibbit, so I'll track that as the match. The strike value changes from 9 to 25, and the end turn key is E, after which the next turn begins. For the end helper, I'm calling k('e') and then waiting about four seconds.
 
-**Game input: untitled** · 0:01:18 · screenshots: 1
+**Game input: untitled** · [0:01:18](https://youtu.be/KS2sEwzCing?t=78) · screenshots: 1
 
 ````js
 globalThis.E = async(ms=4500)=>{ await k('e',ms); await h(1000,850,200); await shot(200); };
 await p(4,1495,700); await E();
 ````
 
-*Thinking* · 0:01:27
+*Thinking* · [0:01:27](https://youtu.be/KS2sEwzCing?t=87)
 
 > I'm working out the fight: two strikes bring the enemy from 18 down to 7, and one defend leaves me at 5 of 6 health. Next turn I'll buff, then finish it off. I'm also checking the card order by playing from the right, so the indices line up. Separately, I want to test whether Enter confirms when a non-targeted card is selected, and if that doesn't work, I'll try clicking the upper area.
 
-**Game input: untitled** · 0:01:27 · screenshots: 2
+**Game input: untitled** · [0:01:27](https://youtu.be/KS2sEwzCing?t=87) · screenshots: 2
 
 ````js
 await p(5); await p(4,1495,700); await p(1,1495,700); await shot(200); await E();
 ````
 
-*Thinking* · 0:01:39
+*Thinking* · [0:01:39](https://youtu.be/KS2sEwzCing?t=99)
 
 > I've learned that pressing Enter doesn't play a card untargeted, and it cost me 5 HP. I need to click into the upper area instead. I'll fix the helper so it defaults to a click at (1000,400), and until I've confirmed that works, I won't end a turn without checking the state in the same call.
 
-**Game input: untitled** · 0:01:39 · screenshots: 1
+**Game input: untitled** · [0:01:39](https://youtu.be/KS2sEwzCing?t=99) · screenshots: 1
 
 ````js
 globalThis.p = async(i,x=1000,y=450,ms=900)=>{ await k(String(i),300); await c(x,y,ms); };
 await shot(1000);
 ````
 
-**Agent** · 0:01:41
+**Agent** · [0:01:41](https://youtu.be/KS2sEwzCing?t=101)
 
 Two strikes kill (12 = 5 block + 7). I'll play one defend first to test the fixed helper.
 
-**Game input: untitled** · 0:01:42 · screenshots: 2
+**Game input: untitled** · [0:01:42](https://youtu.be/KS2sEwzCing?t=102) · screenshots: 2
 
 ````js
 await p(2); await shot(100); await p(4,1495,700); await p(3,1495,700); await shot(3000);
 ````
 
-*Thinking* · 0:01:51
+*Thinking* · [0:01:51](https://youtu.be/KS2sEwzCing?t=111)
 
 > I got the helper working, so now I'm taking the gold, watching the list shift up, and clicking the first item again.
 
-**Game input: untitled** · 0:01:51 · screenshots: 1
+**Game input: untitled** · [0:01:51](https://youtu.be/KS2sEwzCing?t=111) · screenshots: 1
 
 ````js
 await c(1000,434,900); await c(1000,434,1200); await shot(500);
 ````
 
-*Thinking* · 0:02:04
+*Thinking* · [0:02:04](https://youtu.be/KS2sEwzCing?t=124)
 
 > I'm taking the Setup Strike first since it's good early, then mapping out the route options from the bottom up, with a few map rows sorted by their y-positions.
 >
@@ -1059,43 +1059,43 @@ await c(1000,434,900); await c(1000,434,1200); await shot(500);
 >
 > I'm weighing the paths to the boss: the middle route with a few fights, a treasure, and three unknown rooms before the boss, with no shop on it, so any unspent gold carries into act 2. I'll take the route with a flexible choice at row 5 between the unknown room and the elite.
 
-**Game input: untitled** · 0:02:04 · screenshots: 2
+**Game input: untitled** · [0:02:04](https://youtu.be/KS2sEwzCing?t=124) · screenshots: 2
 
 ````js
 await c(635,650,1500); await shot(300); await c(1790,858,2500); await shot(500);
 ````
 
-### USER · 0:02:09
+### USER · [0:02:09](https://youtu.be/KS2sEwzCing?t=129)
 
 > ah wait i think the game should be in english
 
-*Thinking* · 0:02:13
+*Thinking* · [0:02:13](https://youtu.be/KS2sEwzCing?t=133)
 
 > I'm checking whether changing the language in settings is allowed mid-run, since the in-run settings menu may only allow that from the main menu. The user's rule is not to save and quit during a run, so I'll look in the pause menu's Settings to see if the option is disabled. The run is currently paused between combats on the reward screen.
 
-**Agent** · 0:02:13
+**Agent** · [0:02:13](https://youtu.be/KS2sEwzCing?t=133)
 
 I'll see whether the in-run settings let me change the language, so I don't have to leave the run.
 
-**Game input: untitled** · 0:02:13 · screenshots: 1
+**Game input: untitled** · [0:02:13](https://youtu.be/KS2sEwzCing?t=133) · screenshots: 1
 
 ````js
 await c(1941,41,1200); await shot(500);
 ````
 
-**Game input: untitled** · 0:02:17 · screenshots: 1
+**Game input: untitled** · [0:02:17](https://youtu.be/KS2sEwzCing?t=137) · screenshots: 1
 
 ````js
 await c(1000,549,1200); await shot(500);
 ````
 
-*Thinking* · 0:02:26
+*Thinking* · [0:02:26](https://youtu.be/KS2sEwzCing?t=146)
 
 > The game's language can only be changed from the main menu, and mid-run that conflicts with the earlier "don't save and quit during a run" instruction. I could switch after this run, or save and quit at a post-combat point, but the user's new message ("should be in English") reads as a wish rather than a lift of the prohibition, so the prohibition still stands. The least-violating path looks like finishing this run in German, switching between runs, and telling the user about it.
 >
 > I'm weighing whether to ask the user about the language switch, but they seem to be watching, and blocking on a question could stall things if they step away. Sending them a message and carrying on is less disruptive, since they can reply at any point. If they respond after a few more combats, saving and quitting then would still be fine.
 
-<details><summary>Tool mcp__t3-code__send_to_user · 0:02:26</summary>
+<details><summary>Tool mcp__t3-code__send_to_user · [0:02:26](https://youtu.be/KS2sEwzCing?t=146)</summary>
 
 ````json
 {
@@ -1109,7 +1109,7 @@ await c(1000,549,1200); await shot(500);
 
 </details>
 
-**Game input: untitled** · 0:02:27 · screenshots: 0
+**Game input: untitled** · [0:02:27](https://youtu.be/KS2sEwzCing?t=147) · screenshots: 0
 
 ````js
 await c(70,812,900); await c(70,812,900); await shot(300);
@@ -1119,57 +1119,57 @@ await c(70,812,900); await c(70,812,900); await shot(300);
 user input was detected in this window; call get_window_state before continuing
 ````
 
-*Thinking* · 0:02:31
+*Thinking* · [0:02:31](https://youtu.be/KS2sEwzCing?t=151)
 
 > I notice the user may be moving the mouse, so I should take another look at the screen.
 
-**Game input: untitled** · 0:02:31 · screenshots: 1
+**Game input: untitled** · [0:02:31](https://youtu.be/KS2sEwzCing?t=151) · screenshots: 1
 
 ````js
 await shot(1500);
 ````
 
-### USER · 0:02:35
+### USER · [0:02:35](https://youtu.be/KS2sEwzCing?t=155)
 
 > we are early enough to start over
 
-*Thinking* · 0:02:35
+*Thinking* · [0:02:35](https://youtu.be/KS2sEwzCing?t=155)
 
 > I'm wondering whether the user will handle this step themselves, since the interrupt suggests they're touching the mouse or keyboard, possibly to type a reply. I'll go ahead and proceed, while staying careful about the clicks given the user's input.
 
-**Game input: untitled** · 0:02:35 · screenshots: 1
+**Game input: untitled** · [0:02:35](https://youtu.be/KS2sEwzCing?t=155) · screenshots: 1
 
 ````js
 await c(1000,465,1000); await c(1790,858,2500); await shot(500);
 ````
 
-*Thinking* · 0:02:43
+*Thinking* · [0:02:43](https://youtu.be/KS2sEwzCing?t=163)
 
 > I'm weighing whether to start over by abandoning the current run, which would log it as an abandoned loss in history, or by saving, quitting, changing the language, and choosing "abandon run" from the main menu. Either way it means beginning a fresh run, so I'll give up this one in-game, note that the streak only starts after it, and record that honestly in my notes. I also see that an abandoned run might reveal the Timeline and Neow epochs, which seems natural.
 
-**Agent** · 0:02:43
+**Agent** · [0:02:43](https://youtu.be/KS2sEwzCing?t=163)
 
 Okay, starting over: I'll abandon this run, switch to English, and start a new one. The abandoned run stays in the history and I'll note it.
 
-**Game input: untitled** · 0:02:43 · screenshots: 1
+**Game input: untitled** · [0:02:43](https://youtu.be/KS2sEwzCing?t=163) · screenshots: 1
 
 ````js
 await c(1941,41,1200); await c(1000,632,1200); await shot(500);
 ````
 
-**Game input: untitled** · 0:02:54 · screenshots: 1
+**Game input: untitled** · [0:02:54](https://youtu.be/KS2sEwzCing?t=174) · screenshots: 1
 
 ````js
 await c(1175,754,1000); await shot(5000);
 ````
 
-**Game input: untitled** · 0:03:02 · screenshots: 1
+**Game input: untitled** · [0:03:02](https://youtu.be/KS2sEwzCing?t=182) · screenshots: 1
 
 ````js
 await c(1000,977,1000); await shot(5000);
 ````
 
-<details><summary>Tool Write · 0:03:05</summary>
+<details><summary>Tool Write · [0:03:05](https://youtu.be/KS2sEwzCing?t=185)</summary>
 
 ````json
 {
@@ -1184,82 +1184,82 @@ File created successfully at: F:\Projekte\tmp_ai_workspace\SlayTheSpireAgent\Opu
 
 </details>
 
-**Game input: untitled** · 0:03:12 · screenshots: 1
+**Game input: untitled** · [0:03:12](https://youtu.be/KS2sEwzCing?t=192) · screenshots: 1
 
 ````js
 await c(990,977,1000); await shot(5000);
 ````
 
-**Game input: untitled** · 0:03:20 · screenshots: 1
+**Game input: untitled** · [0:03:20](https://youtu.be/KS2sEwzCing?t=200) · screenshots: 1
 
 ````js
 await c(1000,988,1000); await shot(4000);
 ````
 
-**Agent** · 0:03:27
+**Agent** · [0:03:27](https://youtu.be/KS2sEwzCing?t=207)
 
 This is the game's normal unlock progression, the Timeline, so I'll reveal the epoch.
 
-**Game input: untitled** · 0:03:27 · screenshots: 1
+**Game input: untitled** · [0:03:27](https://youtu.be/KS2sEwzCing?t=207) · screenshots: 1
 
 ````js
 await c(1000,785,1000); await shot(5000);
 ````
 
-**Game input: untitled** · 0:03:35 · screenshots: 1
+**Game input: untitled** · [0:03:35](https://youtu.be/KS2sEwzCing?t=215) · screenshots: 1
 
 ````js
 await c(1000,988,1000); await shot(5000);
 ````
 
-**Agent** · 0:03:43
+**Agent** · [0:03:43](https://youtu.be/KS2sEwzCing?t=223)
 
 Neow now shows up at the start of runs.
 
-**Game input: untitled** · 0:03:43 · screenshots: 1
+**Game input: untitled** · [0:03:43](https://youtu.be/KS2sEwzCing?t=223) · screenshots: 1
 
 ````js
 await c(1000,988,1000); await shot(5000);
 ````
 
-**Game input: untitled** · 0:03:51 · screenshots: 2
+**Game input: untitled** · [0:03:51](https://youtu.be/KS2sEwzCing?t=231) · screenshots: 2
 
 ````js
 await c(1705,647,5000); await shot(500); await c(1000,988,5000); await shot(200);
 ````
 
-**Game input: untitled** · 0:04:04 · screenshots: 1
+**Game input: untitled** · [0:04:04](https://youtu.be/KS2sEwzCing?t=244) · screenshots: 1
 
 ````js
 await c(1000,988,4000); await shot(500);
 ````
 
-**Game input: untitled** · 0:04:11 · screenshots: 1
+**Game input: untitled** · [0:04:11](https://youtu.be/KS2sEwzCing?t=251) · screenshots: 1
 
 ````js
 await c(70,812,2500); await shot(500);
 ````
 
-**Game input: untitled** · 0:04:16 · screenshots: 1
+**Game input: untitled** · [0:04:16](https://youtu.be/KS2sEwzCing?t=256) · screenshots: 1
 
 ````js
 await c(807,894,1500); await c(1347,249,1000); await shot(500);
 ````
 
-**Game input: untitled** · 0:04:22 · screenshots: 1
+**Game input: untitled** · [0:04:22](https://youtu.be/KS2sEwzCing?t=262) · screenshots: 1
 
 ````js
 await c(1347,305,3000); await shot(500);
 ````
 
-**Agent** · 0:04:27
+**Agent** · [0:04:27](https://youtu.be/KS2sEwzCing?t=267)
 
 The game is in English now. Starting a new run.
 
-**Game input: untitled** · 0:04:27 · screenshots: 1
+**Game input: untitled** · [0:04:27](https://youtu.be/KS2sEwzCing?t=267) · screenshots: 1
 
 ````js
 await c(70,812,1500); await c(807,738,2000); await shot(500);
 ````
 
-Recorder check · 0:04:27 · `recording`
+Recorder check · [0:04:27](https://youtu.be/KS2sEwzCing?t=267) · `recording`
