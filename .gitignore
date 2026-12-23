@@ -1,0 +1,20 @@
+# video and images: too big for git, the video is published separately
+*.mkv
+*.mp4
+*.mov
+*.avi
+*.webm
+*.gif
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.bmp
+
+# recorder leftovers
+evidence/video/
+evidence/STOP
+evidence/ffmpeg.log
+
+__pycache__/
+.claude/settings.local.json
